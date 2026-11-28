@@ -59,7 +59,7 @@ function initFraud() {
     }
   });
 
-  const update = () => {
+   const update = async () => {
     const amount = +$('amt').value;
     const hour = +$('hr').value;
     const geo = $('geo').checked;
@@ -67,24 +67,25 @@ function initFraud() {
     $('amtOut').textContent = '₹' + fmt(amount);
     $('hrOut').textContent = hour + ':00';
 
-    const factors = fraudFactors(amount, hour, geo);
-    const score = factors.reduce((a, b) => a + b, 0);
+    try {
+      const res = await fetch(`http://localhost:8080/api/fraud?amount=${amount}&hour=${hour}&geo=${geo}`);
+      const data = await res.json();
+      const f = [data.factors.Amount, data.factors.Timing, data.factors.Location];
 
-    chart.data.datasets[0].data = factors;
-    chart.update();
-        const rockets = document.querySelectorAll('#rockets .rocket');
-    factors.forEach((f, i) => {
-      rockets[i].style.setProperty('--lift', f * 3);
-      rockets[i].classList.toggle('shake', f >= 25);
-    });
+      chart.data.datasets[0].data = f;
+      chart.update();
 
-    const level = score >= 60 ? 'High risk. Hold for manual review.'
-                : score >= 30 ? 'Moderate risk. Verify with the customer.'
-                : 'Low risk. Approve automatically.';
+      const rockets = document.querySelectorAll('#rockets .rocket');
+      f.forEach((v, i) => {
+        rockets[i].style.setProperty('--lift', v * 3);
+        rockets[i].classList.toggle('shake', v >= 25);
+      });
 
-    $('fraudResult').innerHTML = `${score}/100<small>${level}</small>`;
-    $('fraudBar').style.width = score + '%';
-  
+      $('fraudResult').innerHTML = `${data.score}/100<small>${data.level}</small>`;
+      $('fraudBar').style.width = data.score + '%';
+    } catch (err) {
+      $('fraudResult').innerHTML = `Java server offline<small>Start it with ./mvnw spring-boot:run</small>`;
+    }
   };
 
   ['amt', 'hr', 'geo'].forEach(id => $(id).addEventListener('input', update));
