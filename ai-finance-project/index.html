@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinKnowledge | Intelligent Financial Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-layer" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid-lines"></div>
+  <canvas id="particles"></canvas>
+</div>
+
+  <nav class="navbar">
+    <div class="logo">Fin<span>Knowledge</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#fraud">Fraud</a></li>
+      <li><a href="#credit">Credit</a></li>
+      <li><a href="#trading">Trading</a></li>
+      <li><a href="#advisor">Advisor</a></li>
+      <li><a href="#assistant">Assistant</a></li>
+    </ul>
+  </nav>
+  <header class="hero" id="home">
+    <canvas id="marketCanvas" class="market-canvas" aria-hidden="true"></canvas>
+
+<h1><span class="h1-top">Intelligence, Refined for</span><span class="h1-bottom"><em>Financial</em> Decisions</span></h1>
+    <p class="lead">A five-module platform exploring how machine learning transforms fraud detection, credit risk, trading, wealth management and client service.</p>
+    <a href="#fraud" class="btn">Explore Modules</a>
+
+  </header>
+
+  <main>
+
+    <!-- Module 01: Fraud Detection -->
+    <section id="fraud" class="module">
+      <div class="module-head"><span>01</span><h2>Fraud Detection</h2></div>
+      <p>Anomaly scoring flags transactions that deviate from a customer's normal behaviour. Adjust the signals below to see how the risk score responds.</p>
+      <div class="card">
+        <div>
+          <canvas id="fraudChart"></canvas>
+          <div class="rockets" id="rockets"></div>
+  
+</div>
+        </div>
+        <div class="controls">
+          <label>Transaction amount (₹): <output id="amtOut"></output>
+            <input type="range" id="amt" min="100" max="50000" step="100" value="5000">
+          </label>
+          <label>Hour of day: <output id="hrOut"></output>
+            <input type="range" id="hr" min="0" max="23" value="14">
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="geo"> Location differs from usual
+          </label>
+          <div>
+            <div class="result" id="fraudResult"></div>
+            <div class="bar"><i id="fraudBar"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 02: Credit Risk Scoring -->
+    <section id="credit" class="module">
+      <div class="module-head"><span>02</span><h2>Credit Risk Scoring</h2></div>
+      <p>Production credit models use gradient-boosted trees over hundreds of features. This simulator uses transparent weights so the logic is easy to explain.</p>
+      <div class="card">
+        <div class="controls">
+          <label>Annual income (₹): <output id="incOut"></output>
+            <input type="range" id="inc" min="200000" max="5000000" step="50000" value="900000">
+          </label>
+          <label>Monthly debt payments (₹): <output id="debtOut"></output>
+            <input type="range" id="debt" min="0" max="200000" step="2000" value="20000">
+          </label>
+          <label>Late payments in last 24 months: <output id="lateOut"></output>
+            <input type="range" id="late" min="0" max="6" value="0">
+          </label>
+        </div>
+        <div>
+          <div class="result" id="creditResult"></div>
+          <div class="bar"><i id="creditBar"></i></div>
+          <p class="note" id="creditNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 03: Algorithmic Trading Signals -->
+    <section id="trading" class="module">
+      <div class="module-head"><span>03</span><h2>Algorithmic Trading Signals</h2></div>
+      <p>Moving-average crossovers are a classic quantitative signal. A short average crossing above a long average suggests upward momentum. This demo uses simulated prices.</p>
+      <div class="card">
+        <div>
+          <canvas id="tradeChart"></canvas>
+        </div>
+        <div class="controls">
+          <label>Short moving average (periods)
+            <select id="shortWin">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+          <label>Long moving average (periods)
+            <select id="longWin">
+              <option value="20">20</option>
+              <option value="50" selected>50</option>
+              <option value="80">80</option>
+            </select>
+          </label>
+          <div>
+            <div class="result" id="tradeSignal"></div>
+            <p class="note" id="tradeNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 04: Robo-Advisor Portfolio -->
+    <section id="advisor" class="module">
+      <div class="module-head"><span>04</span><h2>Robo-Advisor Portfolio</h2></div>
+      <p>Automated wealth management maps a client's risk tolerance to a diversified allocation, then rebalances as markets move.</p>
+      <div class="card">
+        <div class="controls">
+          <label>Risk tolerance (1 = conservative, 10 = aggressive): <output id="riskOut"></output>
+            <input type="range" id="risk" min="1" max="10" value="5">
+          </label>
+          <label>Investment horizon (years): <output id="horizonOut"></output>
+            <input type="range" id="horizon" min="1" max="30" value="10">
+          </label>
+          <label>Monthly contribution (₹): <output id="contribOut"></output>
+            <input type="range" id="contrib" min="1000" max="100000" step="1000" value="10000">
+          </label>
+        </div>
+        <div>
+          <canvas id="allocChart"></canvas>
+          <p class="note" id="projection"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 05: AI Financial Assistant -->
+    <section id="assistant" class="module">
+      <div class="module-head"><span>05</span><h2>AI Financial Assistant</h2></div>
+      <p>A conversational interface for client questions. This version uses keyword rules. To make it generative, replace the reply function with a call to an LLM API.</p>
+      <div class="card chat">
+        <div id="chatLog" class="chat-log"></div>
+        <form id="chatForm" class="chat-form">
+          <input type="text" id="chatInput" placeholder="Ask about fraud, credit, trading or investing…" autocomplete="off">
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+<p>&copy; 2026 FinKnowledge · An academic demonstration project</p>
+    <p class="disclaimer">For educational purposes only. Not financial advice.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
